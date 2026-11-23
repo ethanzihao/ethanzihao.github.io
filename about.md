@@ -11,7 +11,6 @@ permalink: /about/
     <section class="profile-contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <a href="mailto:zihaotang1@link.cuhk.edu.cn">zihaotang1@link.cuhk.edu.cn</a>
-      <p><span>WeChat</span> tzh18167309297</p>
       <div class="profile-links">
         <a href="https://github.com/ethanzihao">GitHub ↗</a>
         <a href="https://www.zhihu.com/people/sherlock-41-52-28">Zhihu ↗</a>

@@ -6,8 +6,8 @@ nav: about
 permalink: /about/
 ---
 <article class="academic-profile">
-  <aside class="profile-sidebar" aria-label="Portrait and contact information">
-    <img class="profile-portrait" src="{{ '/assets/images/ethan-tang.jpg' | relative_url }}" alt="Portrait of Ethan Tang" width="824" height="1024">
+  <aside class="profile-sidebar" aria-label="Photo and contact information">
+    <img class="profile-portrait" src="{{ '/assets/images/ethan-tang.webp' | relative_url }}" alt="Group photo at CUHK-Shenzhen" width="1086" height="724">
     <section class="profile-contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <a href="mailto:zihaotang1@link.cuhk.edu.cn">zihaotang1@link.cuhk.edu.cn</a>

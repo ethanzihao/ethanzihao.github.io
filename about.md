@@ -14,6 +14,7 @@ permalink: /about/
       <div class="profile-links">
         <a href="https://github.com/ethanzihao">GitHub ↗</a>
         <a href="https://www.zhihu.com/people/sherlock-41-52-28">Zhihu ↗</a>
+        <a href="https://space.bilibili.com/3493295881717863">Bilibili ↗</a>
       </div>
     </section>
   </aside>

@@ -7,7 +7,7 @@ permalink: /about/
 ---
 <article class="academic-profile">
   <aside class="profile-sidebar" aria-label="Portrait and contact information">
-    <img class="profile-portrait" src="{{ '/assets/images/ethan-tang.jpg' | relative_url }}" alt="Portrait of Ethan Tang" width="824" height="1024">
+    <img class="profile-portrait" src="{{ '/assets/images/ethan-tang.jpg' | relative_url }}" alt="Portrait of Ethan Tang" width="900" height="1200">
     <section class="profile-contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <a href="mailto:zihaotang1@link.cuhk.edu.cn">zihaotang1@link.cuhk.edu.cn</a>

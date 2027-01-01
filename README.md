@@ -94,9 +94,9 @@ example:
 
 Run `bash tools/site build` and inspect _site. Stop the real-content server before building because it shares the output directory. Verify both archive indexes and feed.xml. Never commit generated output.
 
-Deployment is pending owner approval. The recommended release keeps local main independent. After approval, inspect the existing remote branches, workflows and Pages settings, record the previous deployment and ensure academic-v2 is unused. Configure Pages to use GitHub Actions and permit academic-v2 in the github-pages environment. Prevent old workflows from redeploying the previous site. Add the existing repository as origin and push local main to the new academic-v2 branch with `git push -u origin main:academic-v2`. The workflow builds with the local plugin and publishes only _site. The old branch and commit history remain available. Old files remain accessible in Git history. Roll back by restoring the previous Pages source and redeploying it. See [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+The standalone repository is ethanzihao/ethanzihao.github.io. Pages uses GitHub Actions. Every push to main builds with the local plugin and publishes only _site. See [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-After setup, review changes with git diff, stage the intended Markdown or YAML, commit, then run `git push origin main:academic-v2`. Check the Actions run and the live page.
+Review changes with git diff, stage the intended Markdown or YAML, commit, then run `git push origin main`. Check the Actions run and the live page.
 
 ## Troubleshooting
 

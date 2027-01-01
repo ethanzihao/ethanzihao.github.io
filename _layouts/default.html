@@ -28,11 +28,11 @@ try {document.documentElement.dataset.theme=localStorage.theme || ''} catch {}
 <body>
 <header><nav aria-label="Main">
 <a class="brand" href="/">{{ site.title }}</a>
-{% assign links = 'Home,Updates,Explorations' | split: ',' %}
+{% assign links = 'Home,Updates,Explorations,Courses' | split: ',' %}
 {% for label in links %}
-{% assign path = label | downcase | prepend: '/' | append: '/' %}
+{% assign collection = label | downcase %}{% assign path = collection | prepend: '/' | append: '/' %}
 {% if forloop.first %}{% assign path = '/' %}{% endif %}
-<a href="{{ path }}" {% if page.url == path %}aria-current="page"{% elsif page.collection == 'explorations' and label == 'Explorations' %}aria-current="page"{% endif %}>{{ label }}</a>
+<a href="{{ path }}" {% if page.url == path %}aria-current="page"{% elsif page.collection == collection %}aria-current="page"{% endif %}>{{ label }}</a>
 {% endfor %}
 <button id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg></button>
 </nav></header>

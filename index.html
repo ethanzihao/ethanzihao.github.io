@@ -14,3 +14,9 @@ layout: default
 {% assign updates = site.data.timeline %}
 {% assign papers = site.explorations | sort: 'date' | reverse %}
 {% include lists.html prefix="Recent" %}
+<section><h2>Course Notes</h2>
+{% assign courses = site.courses | group_by: 'course' | sort: 'name' %}
+{% for course in courses limit:5 %}
+<p><a href="/courses/#{{ course.name | slugify: 'pretty' | escape }}">{{ course.name | escape }}</a> <small>({{ course.size }})</small></p>
+{% else %}<p>No course notes published yet.</p>{% endfor %}
+<a class="more" href="/courses/">View all courses →</a></section>

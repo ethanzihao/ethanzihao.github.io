@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article>
+<a href="/courses/#{{ page.course | slugify: 'pretty' | escape }}">{{ page.course | escape }}</a> · Chapter {{ page.chapter }}
+<h1>{{ page.title | escape }}</h1>
+{% if page.abstract %}<p>{{ page.abstract | escape }}</p>{% endif %}
+<details hidden><summary>Contents</summary><ol id="toc"></ol></details>
+<div class="prose">{{ content }}</div>
+</article>
+{% assign chapters = site.courses | where: 'course', page.course | sort: 'chapter' %}
+{% for note in chapters %}
+{% if note.url == page.url %}
+<div class="links">
+{% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ chapters[i].url }}">← {{ chapters[i].title | escape }}</a>{% endunless %}
+<a href="/courses/">All courses</a>
+{% unless forloop.last %}<a href="{{ chapters[forloop.index].url }}">{{ chapters[forloop.index].title | escape }} →</a>{% endunless %}
+</div>
+{% break %}
+{% endif %}
+{% endfor %}

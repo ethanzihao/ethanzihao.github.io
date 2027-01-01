@@ -1,0 +1,20 @@
+---
+layout: default
+title: Course Notes
+description: Key ideas, worked examples and review notes organized by course.
+---
+<h1>Course Notes</h1>
+{% assign courses = site.courses | group_by: 'course' | sort: 'name' %}
+{% for course in courses %}
+<section>
+<h2 id="{{ course.name | slugify: 'pretty' | escape }}">{{ course.name | escape }}</h2>
+{% assign chapters = course.items | sort: 'chapter' %}
+<ol>
+{% for note in chapters %}
+<li value="{{ note.chapter }}"><a href="{{ note.url }}">{{ note.title | escape }}</a>{% if note.abstract %}<br><small>{{ note.abstract | escape }}</small>{% endif %}</li>
+{% endfor %}
+</ol>
+</section>
+{% else %}
+<p>No course notes published yet.</p>
+{% endfor %}

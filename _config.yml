@@ -2,17 +2,10 @@ url: https://ethanzihao.github.io
 title: Zihao (Ethan) Tang
 exclude: [vendor, tools, README.md, Gemfile, Gemfile.lock]
 collections:
-  courses:
-    output: true
-    permalink: /courses/:path/
   explorations:
     output: true
     permalink: /explorations/:name/
 defaults:
-  - scope:
-      type: courses
-    values:
-      layout: course
   - scope:
       type: explorations
     values:

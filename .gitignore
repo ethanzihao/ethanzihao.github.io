@@ -11,3 +11,6 @@ _site/
 
 # Local Obsidian exporter
 /tools/publish.rb
+
+# Private course notes
+/_courses/

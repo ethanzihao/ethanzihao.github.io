@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+if ! ruby -e 'exit RUBY_VERSION.to_i >= 4' 2>/dev/null; then
+  for dir in /opt/homebrew/opt/ruby/bin /usr/local/opt/ruby/bin /opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin; do
+    if [ -x "$dir/ruby" ]; then export PATH="$dir:$PATH"; break; fi
+  done
+fi
+case "${1:-serve}" in
+  install) bundle config set --local path vendor/bundle; bundle install ;;
+  preview) exec bundle exec ruby tools/preview.rb ;;
+  serve) exec bundle exec jekyll serve --port 4101 ;;
+  build) export JEKYLL_ENV=production; exec bundle exec jekyll build ;;
+  *) echo "Usage: bash tools/site [install|serve|preview|build]"; exit 1 ;;
+esac

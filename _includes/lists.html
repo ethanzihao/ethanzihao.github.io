@@ -1,0 +1,10 @@
+{% if updates.size > 0 or include.prefix == 'Recent' %}
+<section><h2>{{ include.prefix }} Updates</h2>
+{% for item in updates limit:5 %}{% include update.html %}{% else %}<p>No updates yet.</p>{% endfor %}
+<a class="more" href="/updates/{{ query }}">View all updates →</a></section>
+{% endif %}
+{% if papers.size > 0 or include.prefix == 'Recent' %}
+<section><h2>{{ include.prefix }} Explorations</h2>
+{% for item in papers limit:5 %}{% include paper.html %}{% else %}<p>No explorations yet.</p>{% endfor %}
+<a class="more" href="/explorations/{{ query }}">View all explorations →</a></section>
+{% endif %}

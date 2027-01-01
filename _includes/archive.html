@@ -1,0 +1,21 @@
+<h1>{{ page.title }}</h1>
+<form hidden id="filters" autocomplete="off">
+<label>Search<input name="q" type="search" placeholder="Search {{ include.kind }}"></label>
+<label>Year<select name="year"></select></label>
+{% if include.kind == 'updates' %}
+<label>Month<select name="month"></select></label>
+{% else %}
+<label>Type<select name="type"></select></label>
+<label>Tag<select name="tag"></select></label>
+{% endif %}
+<label>Project<select name="project"></select></label>
+{% if include.kind == 'updates' %}
+<label>From<input type="date" name="from"></label>
+<label>To<input type="date" name="to"></label>
+{% endif %}
+<button type="reset">Clear filters</button>
+</form>
+<p id="status" role="status">Loading…</p>
+<div id="results"></div><div class="links" id="pages"></div>
+<noscript>Enable JavaScript to filter the archive. <a href="/feed.xml">Browse recent entries via RSS.</a></noscript>
+<script src="/assets/archive.js" defer></script>

@@ -1,0 +1,6 @@
+<article class="paper">
+<h3><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+<small>{{ item.date | date: "%B %-d, %Y" }} · {{ item.type }}</small>
+{% if item.abstract %}<p>{{ item.abstract | escape }}</p>{% endif %}
+<div class="links"><a href="{{ item.url }}">Read more →</a>{% include resources.html entry=item %}</div>
+</article>

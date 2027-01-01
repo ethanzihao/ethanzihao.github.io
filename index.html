@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+<div class="profile">
+<img src="/assets/images/profile.webp" width="600" height="750" alt="Zihao Tang">
+<div>
+<h1>{{ site.title }}</h1>
+<strong>{{ p.role }}</strong><br>
+<a href="https://www.cuhk.edu.cn/en">{{ p.school }}</a>
+<p>{{ p.bio }}</p>
+<div class="links">{% for link in p.contacts %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</div>
+</div></div>
+{% assign updates = site.data.timeline %}
+{% assign papers = site.explorations | sort: 'date' | reverse %}
+{% include lists.html prefix="Recent" %}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% capture heading %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}
+{% assign desc = page.abstract | default: page.description | default: site.data.profile.bio | strip_html | escape %}
+<title>{{ heading | escape }}</title>
+<meta name="description" content="{{ desc }}">
+<meta property="og:title" content="{{ heading | escape }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/images/profile.webp' | absolute_url }}">
+<meta property="og:type" content="{% if page.collection %}article{% else %}website{% endif %}">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RSS">
+<link rel="icon" href="/assets/icon.svg">
+<script>
+try {document.documentElement.dataset.theme=localStorage.theme || ''} catch {}
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+{% if page.collection %}
+<link rel="stylesheet" href="/assets/math/katex.min.css">
+<script defer src="/assets/math/katex.min.js"></script>
+<script defer src="/assets/math/auto-render.min.js"></script>
+<script defer src="/assets/article.js"></script>
+{% endif %}
+</head>
+<body>
+<header><nav aria-label="Main">
+<a class="brand" href="/">{{ site.title }}</a>
+{% assign links = 'Home,Updates,Explorations' | split: ',' %}
+{% for label in links %}
+{% assign path = label | downcase | prepend: '/' | append: '/' %}
+{% if forloop.first %}{% assign path = '/' %}{% endif %}
+<a href="{{ path }}" {% if page.url == path %}aria-current="page"{% elsif page.collection == 'explorations' and label == 'Explorations' %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+<button id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg></button>
+</nav></header>
+<script>
+const root=document.documentElement, toggle=document.querySelector('#theme')
+function sync(){toggle.setAttribute('aria-pressed',getComputedStyle(root).colorScheme==='dark')}
+toggle.onclick=()=>{
+ root.dataset.theme=getComputedStyle(root).colorScheme==='dark'?'light':'dark'
+ sync()
+ try {localStorage.theme=root.dataset.theme} catch {}
+}
+sync()
+matchMedia('(prefers-color-scheme: dark)').onchange=sync
+</script>
+<main>
+{% if site.sample %}<small class="sample">Local preview · Sample entries only</small>{% endif %}
+{{ content }}
+</main>
+<footer>© {{ site.time | date: '%Y' }} Zihao Tang · <a href="/feed.xml">RSS</a></footer>
+</body></html>

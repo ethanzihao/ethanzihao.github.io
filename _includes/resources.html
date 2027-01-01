@@ -1,0 +1,7 @@
+{% assign labels = 'GitHub,PDF,Demo,Dataset' | split: ',' %}
+{% for label in labels %}
+{% assign key = label | downcase %}
+{% assign href = include.entry[key] %}
+{% if key == 'github' %}{% assign href = href | default: site.data.projects[include.entry.project].github %}{% endif %}
+{% if href and href != empty %}<a href="{{ href | escape }}">{{ label }} ↗</a>{% endif %}
+{% endfor %}

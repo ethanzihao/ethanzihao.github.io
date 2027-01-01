@@ -1,0 +1,15 @@
+url: https://ethanzihao.github.io
+title: Zihao (Ethan) Tang
+exclude: [vendor, tools, README.md, Gemfile, Gemfile.lock]
+collections:
+  explorations:
+    output: true
+    permalink: /explorations/:name/
+defaults:
+  - scope:
+      type: explorations
+    values:
+      layout: exploration
+kramdown:
+  input: GFM
+  math_engine: null

@@ -1,0 +1,12 @@
+---
+---
+<rss version="2.0"><channel>
+<title>{{ site.title }}</title><link>{{ site.url }}</link><description>{{ site.data.profile.bio | xml_escape }}</description>
+{% assign papers = site.explorations | sort: 'date' | reverse %}
+{% for entry in papers limit:20 %}
+<item><title>{{ entry.title | xml_escape }}</title><link>{{ entry.url | absolute_url }}</link><guid>{{ entry.url | absolute_url }}</guid><pubDate>{{ entry.date | date_to_rfc822 }}</pubDate><description>{{ entry.abstract | xml_escape }}</description></item>
+{% endfor %}
+{% for entry in site.data.timeline limit:20 %}
+<item><title>{{ entry.text | markdownify | strip_html | truncate: 90 | xml_escape }}</title><guid>{{ '/updates/#' | absolute_url }}{{ entry.id }}</guid><pubDate>{{ entry.date | date_to_rfc822 }}</pubDate><description>{{ entry.text | markdownify | xml_escape }}</description></item>
+{% endfor %}
+</channel></rss>

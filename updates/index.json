@@ -1,0 +1,6 @@
+---
+---
+[{% for item in site.data.timeline %}
+{% capture html %}{% include update.html %}{% endcapture %}
+{"date":{{ item.date | jsonify }},"project":{{ item.project | jsonify }},"id":{{ item.id | jsonify }},"text":{{ item.text | markdownify | strip_html | jsonify }},"html":{{ html | strip | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]

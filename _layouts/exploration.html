@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article>
+<h1>{{ page.title | escape }}</h1>
+<small>Published {{ page.date | date: "%B %-d, %Y" }}{% if page.updated %} · Last updated {{ page.updated | date: "%B %-d, %Y" }}{% endif %} · {{ page.type }}</small>
+<div class="links">{% for tag in page.tags %}<a href="/explorations/?tag={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>
+{% if page.abstract %}<p><strong>Abstract</strong> — {{ page.abstract | escape }}</p>{% endif %}
+<div class="links">{% include resources.html entry=page %}</div>
+{% if page.series %}
+<p>Series · {{ page.series }}</p>
+{% assign series = site.explorations | where: 'series', page.series | sort: 'date' %}
+<ol>{% for part in series %}<li><a href="{{ part.url }}">{{ part.title | escape }}</a></li>{% endfor %}</ol>
+{% endif %}
+<details hidden><summary>Contents</summary><ol id="toc"></ol></details>
+<div class="prose">{{ content }}</div>
+</article>
+{% if page.project %}
+{% assign updates = site.data.timeline | where: 'project', page.project %}
+{% assign papers = site.explorations | where: 'project', page.project | where_exp: 'doc','doc.url != page.url' | sort: 'date' | reverse %}
+{% assign query = page.project | url_encode | prepend: '?project=' %}
+{% include lists.html prefix="Related" %}
+{% endif %}

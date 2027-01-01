@@ -1,0 +1,7 @@
+---
+---
+{% assign papers = site.explorations | sort: 'date' | reverse %}
+[{% for item in papers %}
+{% capture html %}{% include paper.html %}{% endcapture %}
+{"date":"{{ item.date | date: '%F' }}","type":{{ item.type | jsonify }},"tags":{{ item.tags | jsonify }},"project":{{ item.project | jsonify }},"text":{{ item.title | append:' ' | append:item.abstract | jsonify }},"html":{{ html | strip | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]

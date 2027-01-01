@@ -8,3 +8,6 @@ _site/
 
 # Local publishing handbook
 /README.md
+
+# Local Obsidian exporter
+/tools/publish.rb

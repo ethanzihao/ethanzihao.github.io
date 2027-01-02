@@ -1,1 +1,6 @@
-[]
+- id: begin-project-scheme-interpreter
+  date: '2027-01-02'
+  order: 1
+  project: scheme-interpreter
+  text: |
+    Started implementing a Scheme Interpreter in Python as part of CS61A.

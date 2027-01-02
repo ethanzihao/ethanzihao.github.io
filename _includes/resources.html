@@ -1,7 +1,12 @@
+{% assign key_project = include.entry.project %}
+{% if key_project and page.layout != 'project' %}
+<a href="/projects/{{ key_project }}/">{{ site.data.projects[key_project].name | default: key_project | escape }}</a>
+{% endif %}
 {% assign labels = 'GitHub,PDF,Demo,Dataset' | split: ',' %}
 {% for label in labels %}
 {% assign key = label | downcase %}
 {% assign href = include.entry[key] %}
 {% if key == 'github' %}{% assign href = href | default: site.data.projects[include.entry.project].github %}{% endif %}
+{% if page.layout == 'project' and key == 'github' and href == site.data.projects[page.project].github %}{% continue %}{% endif %}
 {% if href and href != empty %}<a href="{{ href | escape }}">{{ label }} ↗</a>{% endif %}
 {% endfor %}

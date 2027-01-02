@@ -1,1 +1,3 @@
-{}
+scheme-interpreter:
+  name: Scheme Interpreter
+  description: A Scheme interpreter written in Python for CS 61A.

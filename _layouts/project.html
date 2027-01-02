@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+{% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+{% assign project = site.data.projects[page.project] %}
+{% if project.github %}<div class="links"><a href="{{ project.github | escape }}">GitHub ↗</a></div>{% endif %}
+{% assign papers = site.explorations | where: 'project', page.project | sort: 'date' | reverse %}
+{% assign updates = site.data.timeline | where: 'project', page.project %}
+{% assign query = page.project | url_encode | prepend: '?project=' %}
+{% include lists.html prefix="Recent" %}
